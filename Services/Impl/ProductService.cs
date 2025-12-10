@@ -24,8 +24,17 @@ namespace Services.Impl
             };
 
             _context.Products.Add(newProduct);
-            await _context.SaveChangesAsync();
-            return newProduct;
+
+            try
+            {
+                await _context.SaveChangesAsync();
+                return newProduct;
+            }
+
+            catch(Exception ex) 
+            {
+                throw;
+            }
         }
 
         public async Task<bool> DeleteAsync(int id)
@@ -34,8 +43,16 @@ namespace Services.Impl
             if (product == null) return false;
 
             _context.Products.Remove(product);
-            await _context.SaveChangesAsync();
-            return true;
+
+            try
+            {
+                await _context.SaveChangesAsync();
+                return true;
+            }
+            catch(Exception ex) 
+            {  
+                throw;
+            }
         }
 
         public async Task<IEnumerable<Product>> GetAllAsync()
@@ -57,8 +74,15 @@ namespace Services.Impl
             existing.Description = updatedProduct.Description;
             existing.Quantity = updatedProduct.Quantity;
 
-            await _context.SaveChangesAsync();
-            return existing;
+           try
+           {
+                await _context.SaveChangesAsync();
+                return existing;
+           }
+           catch (Exception ex) 
+           {
+                throw;
+           }
         }
     }
 }
