@@ -1,12 +1,8 @@
 ﻿using DataLayer.Data;
 using DataLayer.Models;
 using Microsoft.EntityFrameworkCore;
+using Services.DTOs;
 using Services.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Services.Impl
 {
@@ -18,14 +14,28 @@ namespace Services.Impl
         {
             _context = context;
         }
-        public Task<Product> CreateAsync(Product product)
+        public async Task<Product> CreateAsync(ProductDTO product)
         {
-            throw new NotImplementedException();
+            var newProduct = new Product
+            {
+                Name = product.Name,
+                Description = product.Description,
+                Quantity = product.Quantity
+            };
+
+            _context.Products.Add(newProduct);
+            await _context.SaveChangesAsync();
+            return newProduct;
         }
 
-        public Task<bool> DeleteAsync(int id)
+        public async Task<bool> DeleteAsync(int id)
         {
-            throw new NotImplementedException();
+            var product = await _context.Products.FindAsync(id);
+            if (product == null) return false;
+
+            _context.Products.Remove(product);
+            await _context.SaveChangesAsync();
+            return true;
         }
 
         public async Task<IEnumerable<Product>> GetAllAsync()
@@ -38,9 +48,17 @@ namespace Services.Impl
             return await _context.Products.FindAsync(id);
         }
 
-        public Task<Product?> UpdateAsync(int id, Product updatedProduct)
+        public async Task<Product?> UpdateAsync(int id, ProductDTO updatedProduct)
         {
-            throw new NotImplementedException();
+            var existing = await _context.Products.FindAsync(id);
+            if (existing == null) return null;
+
+            existing.Name = updatedProduct.Name;
+            existing.Description = updatedProduct.Description;
+            existing.Quantity = updatedProduct.Quantity;
+
+            await _context.SaveChangesAsync();
+            return existing;
         }
     }
 }
