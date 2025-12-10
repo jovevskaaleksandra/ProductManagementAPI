@@ -31,7 +31,7 @@ namespace Services.Impl
                 return newProduct;
             }
 
-            catch(Exception ex) 
+            catch (Exception ex) 
             {
                 throw;
             }
@@ -49,7 +49,7 @@ namespace Services.Impl
                 await _context.SaveChangesAsync();
                 return true;
             }
-            catch(Exception ex) 
+            catch (Exception ex) 
             {  
                 throw;
             }
